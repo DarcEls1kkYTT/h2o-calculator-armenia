@@ -1,140 +1,410 @@
 <!doctype html>
 <html lang="hy">
-  <head>
-    <meta charset="UTF-8" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ջրի Խնայողության Հաշվիչ</title>
 
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1"
-    />
+  <style>
+    :root {
+      --blue: #087f8c;
+      --dark: #12343b;
+      --muted: #60777b;
+      --light: #eefafa;
+      --border: #d9eeee;
+      --accent: #f3a84b;
+    }
 
-    <meta
-      name="description"
-      content="Ջրի խնայողության հաշվիչ - հաշվեք ամեն օր ջրի անիմաստ ծախսը և տարեկան խնայողությունը"
-    />
+    * {
+      box-sizing: border-box;
+    }
 
-    <title>Ջրի Խնայողության Հաշվիչ</title>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--dark);
+      background: #f7fcfc;
+      line-height: 1.55;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    header {
+      background: linear-gradient(135deg, #087f8c, #35b7b3);
+      color: white;
+      padding: 72px 20px 58px;
+      text-align: center;
+    }
 
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+    }
 
-    <script
-      type="module"
-      crossorigin
-      src="/assets/index-BhDCqo41.js"
-    ></script>
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 5vw, 4rem);
+    }
 
-    <link
-      rel="stylesheet"
-      crossorigin
-      href="/assets/index-BlRr_gFR.css"
-    />
+    header p {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      font-size: 1.1rem;
+    }
 
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content="https://watercalc-sgbqcda5.manus.space/"
-    />
-    <meta
-      property="og:title"
-      content="Ջրի Խնայողության Հաշվիչ"
-    />
-    <meta
-      property="og:description"
-      content="Ջրի խնայողության հաշվիչ - հաշվեք ամեն օր ջրի անիմաստ ծախսը և տարեկան խնայողությունը"
-    />
-    <meta
-      property="og:image"
-      content="https://watercalc-sgbqcda5.manus.space/__manus/checkpoint-screenshot.png?v=afd39741&badge=1"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    .button {
+      display: inline-block;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      background: white;
+      color: var(--blue);
+    }
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Ջրի Խնայողության Հաշվիչ"
-    />
-    <meta
-      name="twitter:description"
-      content="Ջրի խնայողության հաշվիչ - հաշվեք ամեն օր ջրի անիմաստ ծախսը և տարեկան խնայողությունը"
-    />
-    <meta
-      name="twitter:image"
-      content="https://watercalc-sgbqcda5.manus.space/__manus/checkpoint-screenshot.png?v=afd39741&badge=1"
-    />
-    <meta name="twitter:image:width" content="1200" />
-    <meta name="twitter:image:height" content="630" />
+    main {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 38px 18px 70px;
+    }
 
-    <link
-      rel="canonical"
-      href="https://watercalc-sgbqcda5.manus.space/"
-    />
+    section {
+      margin: 42px 0;
+    }
 
-    <link
-      rel="manifest"
-      href="/__manus/pwa/manifest.webmanifest"
-      crossorigin="use-credentials"
-    />
-  </head>
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(8, 127, 140, 0.08);
+    }
 
-  <body>
-    <div id="root"></div>
+    .calculator {
+      max-width: 720px;
+      margin: auto;
+    }
 
-    <script
-      defer
-      src="https://manus-analytics.com/umami"
-      data-website-id="b47f60ea-fab3-4a6e-86c5-36ffe6f07074"
-    ></script>
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 9px;
+    }
 
-    <manus-content-root></manus-content-root>
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+    }
 
-    <script>
-      var __manus_space_editor_info = {
-        spaceId: "SgbqCDA5bEs9KcL4AVGALZ",
-        patchList: [],
-        hideBadge: false,
-        ipRestricted: false,
-        sessionId: "C9oiXUahCpGA6fBgC4TWRR",
-        isWebDev: true,
-        usageStatus: "UsageStatus_Unknown"
-      };
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
 
-      var __manus__global_env = {
-        apiHost: "https://api.manus.im",
-        host: "https://manus.im",
-        amplitudeKey: "46ac3f9abb41dd2d17a5785e052bc6d3"
-      };
-    </script>
+    #minutes {
+      width: 82px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1.1rem;
+      text-align: center;
+    }
 
-    <script
-      src="https://files.manuscdn.com/manus-space-dispatcher/spaceEditor-HqZcWkYw.js"
-      async
-    ></script>
+    .results {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 25px;
+    }
 
-    <script
-      defer
-      data-domain="manus.space"
-      src="https://plausible.io/js/script.file-downloads.hash.outbound-links.pageview-props.revenue.tagged-events.js"
-    ></script>
+    .result {
+      background: var(--light);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
 
-    <script>
-      window.plausible =
-        window.plausible ||
-        function () {
-          (window.plausible.q = window.plausible.q || []).push(arguments);
-        };
+    .result strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--blue);
+    }
 
-      plausible("custom-pageview", {
-        props: {
-          domain: window.location.host
-        }
-      });
-    </script>
-  </body>
+    .result small {
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .info h3 {
+      margin-top: 0;
+      color: var(--blue);
+    }
+
+    .bar {
+      height: 12px;
+      border-radius: 20px;
+      background: #dff1f1;
+      overflow: hidden;
+      margin: 10px 0 20px;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: inherit;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      padding: 25px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .results {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Ջրի Խնայողության Հաշվիչ</h1>
+
+    <p>
+      Հաշվեք, թե ամեն օր ինչքան ջուր է անիմաստ կորչում,
+      երբ ծորակը բաց թողնում եք։
+    </p>
+
+    <a class="button" href="#calculator">
+      Սկսել հաշվարկը
+    </a>
+  </header>
+
+  <main>
+    <section id="calculator" class="card calculator">
+      <h2>Հաշվիչ</h2>
+
+      <label for="minutes">
+        Ամեն օր ծորակը բաց թողնելու ժամանակ (րոպե)
+      </label>
+
+      <div class="range-row">
+        <input
+          id="slider"
+          type="range"
+          min="0"
+          max="60"
+          value="5"
+        >
+
+        <input
+          id="minutes"
+          type="number"
+          min="0"
+          max="60"
+          value="5"
+          aria-label="Րոպեներ"
+        >
+      </div>
+
+      <div class="results">
+        <div class="result">
+          <small>Օրական ծախս</small>
+
+          <strong>
+            <span id="dailyLiters">40</span>
+          </strong>
+
+          <span>լիտր ջուր</span>
+
+          <p>
+            <b>
+              <span id="dailyCost">8.02</span> դրամ
+            </b>
+          </p>
+        </div>
+
+        <div class="result">
+          <small>Տարեկան ծախս</small>
+
+          <strong>
+            <span id="yearlyLiters">14,600</span>
+          </strong>
+
+          <span>լիտր ջուր</span>
+
+          <p>
+            <b>
+              <span id="yearlyCost">2,926</span> դրամ
+            </b>
+          </p>
+        </div>
+      </div>
+
+      <p class="note">
+        Հաշվարկը հիմնված է մոտավորապես 8 լիտր ջրի հոսքի վրա մեկ րոպեում։
+      </p>
+    </section>
+
+    <section>
+      <h2>Օրական ջրի ծախսը կենցաղում</h2>
+
+      <div class="card">
+        <div>
+          Լոգանք ընդունել <b>150 լ (60%)</b>
+          <div class="bar">
+            <span style="width: 60%"></span>
+          </div>
+        </div>
+
+        <div>
+          Ցնցուղ ընդունել <b>40 լ (16%)</b>
+          <div class="bar">
+            <span style="width: 16%"></span>
+          </div>
+        </div>
+
+        <div>
+          Զուգարան <b>30 լ (12%)</b>
+          <div class="bar">
+            <span style="width: 12%"></span>
+          </div>
+        </div>
+
+        <div>
+          Լվացք <b>15 լ (6%)</b>
+          <div class="bar">
+            <span style="width: 6%"></span>
+          </div>
+        </div>
+
+        <div>
+          Սպասքի լվացում / այլ <b>15 լ (6%)</b>
+          <div class="bar">
+            <span style="width: 6%"></span>
+          </div>
+        </div>
+
+        <b>Ընդամենը օրական՝ մոտ 140 լ</b>
+      </div>
+    </section>
+
+    <section>
+      <h2>Օգտակար տեղեկատվություն</h2>
+
+      <div class="grid">
+        <article class="card info">
+          <h3>Անսարքության պատճառով կորուստ</h3>
+
+          <p>
+            <b>Ծորակից կաթում՝</b> 24 լ/օր
+          </p>
+
+          <p>
+            <b>Բարակ շիթով հոսում՝</b> 140 լ/օր
+          </p>
+
+          <p>
+            <b>Զուգարանի բաքի անսարքություն՝</b> 2,000 լ/օր
+          </p>
+        </article>
+
+        <article class="card info">
+          <h3>Լոգանք vs ցնցուղ</h3>
+
+          <p>
+            <b>Լոգանք՝</b> 140–160 լ
+          </p>
+
+          <p>
+            <b>Ցնցուղ՝</b> 30–50 լ
+          </p>
+
+          <p>
+            Ցնցուղ ընտրելով՝ ընտանիքը կարող է տարեկան
+            խնայել մոտ 50 տոննա ջուր։
+          </p>
+        </article>
+
+        <article class="card info">
+          <h3>Ատամները լվանալիս</h3>
+
+          <p>
+            Ծորակը փակելով՝ 4 հոգուց բաղկացած ընտանիքը կարող է
+            խնայել մոտ 1,500 լիտր ջուր ամսական։
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Փոքր փոփոխությունները կարող են մեծ ազդեցություն ունենալ։
+  </footer>
+
+  <script>
+    const slider = document.getElementById("slider");
+    const minutes = document.getElementById("minutes");
+
+    const dailyLiters = document.getElementById("dailyLiters");
+    const yearlyLiters = document.getElementById("yearlyLiters");
+    const dailyCost = document.getElementById("dailyCost");
+    const yearlyCost = document.getElementById("yearlyCost");
+
+    function formatNumber(value) {
+      return new Intl.NumberFormat("en-US").format(value);
+    }
+
+    function update(value) {
+      value = Math.max(
+        0,
+        Math.min(60, Number(value) || 0)
+      );
+
+      slider.value = value;
+      minutes.value = value;
+
+      const liters = value * 8;
+      const cost = value * 1.604;
+
+      dailyLiters.textContent = formatNumber(liters);
+      yearlyLiters.textContent = formatNumber(liters * 365);
+
+      dailyCost.textContent = cost.toFixed(2);
+      yearlyCost.textContent = formatNumber(
+        Math.round(cost * 365)
+      );
+    }
+
+    slider.addEventListener("input", function(event) {
+      update(event.target.value);
+    });
+
+    minutes.addEventListener("input", function(event) {
+      update(event.target.value);
+    });
+
+    update(5);
+  </script>
+</body>
 </html>
